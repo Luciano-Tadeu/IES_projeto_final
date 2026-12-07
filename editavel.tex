@@ -1,14 +1,34 @@
 \chapter[Introdução]{Introdução}
+
 \section{Contexto}
+
+Segundo \citeonline{sommerville2018}, a engenharia de software abrange todos os aspectos da produção de software, o que inclui entender as necessidades de quem vai usá-lo antes de projetar qualquer solução. Este documento segue esse caminho: parte do contexto em que o problema surge, delimita o problema e só então apresenta a proposta da equipe.
+
+Boa parte do estudo e do trabalho hoje acontece diante do computador. Uma pesquisa feita em 14 países pela Cisco e pela OCDE indica que 48\% dos brasileiros passam mais de cinco horas por dia em telas \cite{garfinkel2025telas}. Entre estudantes e profissionais, em especial os de áreas ligadas à tecnologia, é comum que esse tempo transcorra sentado, com poucas pausas e com o esquecimento de beber água, de se alongar e de descansar a vista. Com o passar dos meses, esses hábitos pesam no conforto físico e no estado emocional.
+
+O desgaste também aparece no mundo do trabalho. Segundo a IstoÉ Dinheiro, o esgotamento profissional (burnout) se tornou uma realidade brasileira, com aumento de 296\% nos afastamentos \cite{istoe2026burnout}. As duas fontes não relacionam um número ao outro, mas descrevem juntas uma rotina de longas horas diante de telas e um adoecimento profissional em alta.
+
+Existem no mercado aplicativos de lembrete de pausas e de ergonomia, mas eles deixam lacunas. Alguns interrompem o trabalho de forma invasiva, outros recorrem a alertas que punem o usuário quando ele descuida da rotina, muitos oferecem pouca imersão lúdica, e há ainda os voltados a ambientes corporativos, com enfoque puramente técnico. Essas lacunas definem o espaço que o Take a BIT pretende ocupar.
 
 \section{Problema}
 
+O problema tratado neste trabalho é a dificuldade de manter hábitos básicos de autocuidado durante o uso prolongado do computador, como se hidratar, alongar, descansar a visão e fazer pausas regulares. Mesmo quem reconhece essa necessidade e monta um plano para cumpri-la costuma abandoná-lo, por falta de constância e de um estímulo que se renove no dia a dia. O resultado é um uso do computador que cansa mais do que deveria, física e mentalmente.
+
+As ferramentas existentes também não resolvem a situação por completo. Lembretes que bloqueiam a tela ou punem o usuário podem levá-lo a desativá-los, e isso anula o efeito que se buscava. Falta uma ferramenta que incentive o autocuidado de maneira leve e positiva, integrada à rotina de quem estuda ou trabalha, sem atrapalhá-la.
+
 \section{Visão geral da proposta}
 
+A proposta é o Take a BIT, um idle game de saúde mental para desktop, no estilo de jogo de barra de tarefas. O usuário cuida de um mascote virtual, inspirado nos jogos do tipo Tamagotchi, e esse cuidado se converte em atenção à própria saúde física e mental.
 
+O sistema monitora o tempo de tela ativa e envia notificações periódicas e discretas que sugerem hidratação, alongamentos, descanso ocular e pausas, com a possibilidade de adotar técnicas como o Pomodoro. Os intervalos são configuráveis, e, se o usuário não responde, o lembrete se repete em intervalos curtos até ser aceito ou recusado. O usuário também pode criar e personalizar suas próprias atividades, interagir com o mascote na tela principal e consultar o histórico de atividades por dia, semana ou mês. Quando não há conexão com a internet, o sistema registra os dados localmente e os sincroniza assim que a conexão volta.
+
+O diferencial está na forma de incentivar. Ao atender aos lembretes, o usuário faz o mascote ganhar pontos de experiência (XP), evoluir, ficar mais feliz e liberar cosméticos, que podem ser equipados no mascote e no perfil. A contagem de dias seguidos cumprindo as metas (streak) reforça a regularidade. Assim, o autocuidado passa a ser recompensado em vez de cobrado, e a proposta responde às lacunas apontadas no contexto: as notificações discretas evitam a invasividade, o reforço positivo substitui a punição, o mascote e sua evolução trazem a imersão lúdica, e o uso cotidiano fica ao alcance de quem estuda ou trabalha em casa, sem depender de um ambiente corporativo.
+
+O restante do documento está organizado em quatro capítulos. O Capítulo~\ref{cap:requisitos} apresenta os requisitos funcionais e não funcionais e um cenário de uso. O Capítulo~\ref{cap:diagramas} traz os modelos, a arquitetura e o protótipo da solução. O Capítulo~\ref{cap:principios} descreve os princípios e padrões de projeto adotados, e o Capítulo~\ref{cap:qualidade} define a estratégia de qualidade e de testes.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Requisitos}
+\label{cap:requisitos}
 
 \section{Requisitos funcionais}
 Descrever as funcionalidades do software. Deve-se produzir uma lista de todos os requisitos funcionais e classificá-los como obrigatórios, desejáveis ou opcionais. Deve-se apresentar o racional dos requisitos, relacionando-os com informações obtidas com os \textit{stakeholders}, quando aplicável. Pelo menos um dos requisitos funcionais deve ser apresentado no formato de linguagem natural estruturada. Além disso, deve ser apresentado pelo menos 1 cenário ou história de requisitos funcionais.
@@ -19,6 +39,7 @@ Descrever os requisitos de desempenho (velocidade a de processamento, tempo de r
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Diagramas, Arquitetura e protótipo}
+\label{cap:diagramas}
 
 Deve-se modelar pelo menos 1 modelo abstrato do sistema (diagrama de caso de uso, etc.), de tipos diferentes. O modelo deve ser explicado em texto.
 
@@ -31,9 +52,84 @@ Deve-se anexar telas de um protótipo da solução (não é necessário que o pr
 \section{Arquitetura do software}
 
 \section{Protótipo}
+\label{sec:prototipo}
+
+O protótipo apresenta três telas do Take a BIT: a tela inicial, a lista de atividades e a notificação do mascote. Todas aparecem sobre a área de trabalho do Windows 11, no canto inferior direito, que é a posição em que o aplicativo ficará durante o uso. O protótipo não é interativo. As telas Loja, Histórico e Perfil, que aparecem no menu lateral, ainda não foram desenhadas.
+
+\subsection{Tela inicial}
+
+Na tela inicial (Figura~\ref{fig:home_pc}), o mascote Baboi ocupa o centro, dentro de um anel de progresso ligado a um temporizador no estilo da técnica Pomodoro. O usuário escolhe entre os modos Foco (25 min), Pausa (5 min) e Descanso (15 min) e controla a contagem com os botões Pausar e Reiniciar. O ícone de lápis ao lado do nome permite renomear o mascote.
+
+Na lateral direita ficam a ofensiva, que marca 7 dias, e os pontos acumulados, 120. Abaixo deles, um cartão mostra o humor do Baboi, que está Feliz e depende das atividades concluídas pelo usuário, e outro anuncia a próxima pausa, hidratação em 10 minutos, com os botões Aceitar e Recusar. A tela reúne elementos dos requisitos RF13 (interação com o mascote), RF17 (ofensiva) e RF27 (lembretes de pausa).
+
+\begin{figure}[H]
+    \caption{Tela inicial do protótipo sobre a área de trabalho}
+    \label{fig:home_pc}
+    \begin{center}
+        \includegraphics[width=\textwidth]{figs/HOME_PC.png}
+    \end{center}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
+
+\subsection{Atividades}
+
+A tela Minhas atividades (Figura~\ref{fig:atividades_pc}) começa com três indicadores: 3 atividades ativas, 1 concluída e 0 atrasadas. Abaixo, cada atividade tem um cartão com ícone, descrição, periodicidade e um interruptor que a ativa ou desativa. O exemplo mostra Beber água, a cada 2 horas, e Pausa mental, uma vez ao dia às 12:00.
+
+O botão laranja com o sinal de mais, no canto inferior direito, cria uma nova atividade e dá acesso ao gerenciamento de atividades próprias previsto no requisito RF23.
+
+\begin{figure}[H]
+    \caption{Tela de atividades do protótipo sobre a área de trabalho}
+    \label{fig:atividades_pc}
+    \begin{center}
+        \includegraphics[width=\textwidth]{figs/Atividades_PC.png}
+    \end{center}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
+
+\subsection{Notificação do mascote}
+
+Quando chega a hora de uma pausa, o Baboi aparece deitado no canto inferior direito da tela, junto à barra de tarefas, com um balão de fala (Figura~\ref{fig:baboi_pc}). O balão pergunta ``Que tal uma pausa para se hidratar?'', indica a duração da pausa, 5 min, e oferece os botões Aceitar e Recusar. Como o aviso é pequeno e fica longe da área central, o usuário pode continuar trabalhando enquanto decide, o que corresponde à proposta de notificações não intrusivas. O requisito RF29 completa o comportamento: o lembrete se repete em intervalos curtos até que o usuário aceite ou recuse.
+
+\begin{figure}[H]
+    \caption{Notificação do mascote sobre a área de trabalho}
+    \label{fig:baboi_pc}
+    \begin{center}
+        \includegraphics[width=\textwidth]{figs/Baboi_PC.png}
+    \end{center}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
+
+\subsection{Recortes ampliados}
+
+As Figuras~\ref{fig:detalhes_telas} e~\ref{fig:baboi} ampliam os elementos de interface das telas anteriores: a primeira mostra as telas Início e Atividades, e a segunda, o mascote com a notificação.
+
+\begin{figure}[H]
+    \caption{Recortes das telas Início (à esquerda) e Atividades (à direita)}
+    \label{fig:detalhes_telas}
+    \begin{center}
+        \begin{minipage}{0.48\textwidth}
+            \includegraphics[width=\linewidth]{figs/HOME.png}
+        \end{minipage}
+        \hfill
+        \begin{minipage}{0.48\textwidth}
+            \includegraphics[width=\linewidth]{figs/Atividades.png}
+        \end{minipage}
+    \end{center}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
+
+\begin{figure}[H]
+    \caption{Detalhe do mascote Baboi com a notificação de hidratação}
+    \label{fig:baboi}
+    \begin{center}
+        \includegraphics[width=0.5\textwidth]{figs/Baboi.png}
+    \end{center}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Princípios e padrões de projeto}
+\label{cap:principios}
 
 Deve-se destacar como a equipe irá implementar os princípios de projeto durante a programação do sistema (pelo menos 3 deles);
 
@@ -45,6 +141,7 @@ Deve-se destacar um tipo de padrão de projeto compatível para ser utilizado na
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Teste e qualidade de software}
+\label{cap:qualidade}
 
 Deve-se definir um caso de teste para cada granulidade de teste de desenvolvimento (unitário, de componente e de sistema);
 
