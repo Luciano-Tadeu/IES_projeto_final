@@ -433,15 +433,118 @@ As Figuras~\ref{fig:detalhes_telas} e~\ref{fig:baboi} ampliam os elementos de in
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Princípios e padrões de projeto}
-\label{cap:principios}
-
-Deve-se destacar como a equipe irá implementar os princípios de projeto durante a programação do sistema (pelo menos 3 deles);
-
-Deve-se destacar um tipo de padrão de projeto compatível para ser utilizado na proposta, justificando sua escolha.
 
 \section{Princípios de projeto}
 
-\section{Padrões de projeto}
+\subsection{Responsabilidade única}
+
+Esse princípio estabelece que cada classe deve ter uma única
+responsabilidade, sendo assim só vai ter um motivo para sofrer modificações.
+
+\textbf{No contexto do Take a BIT:} O sistema será dividido em classes
+pequenas e focadas em um único objetivo ligado a um dos requisitos propostos,
+ao invés de criar classes grandes generalistas que acumulam múltiplas
+funcionalidades e prejudicam a manutenibilidade.
+
+\textbf{Como será implementado:} Cada assunto do sistema terá sua própria
+classe. Por exemplo, o RF17 terá uma classe que somente calcula a ofensiva de
+dias seguidos, e o RF16 terá outra, responsável apenas por conceder os pontos
+de cada atividade concluída. Durante a programação, a equipe deverá verificar,
+a cada classe criada ou alterada, se ela tem mais de um motivo para mudar e, se
+tiver, dividi-la em duas.
+
+\subsection{Inversão de dependências}
+
+Esse princípio recomenda que classes de alto nível (as que contêm regras de
+negócio) estabeleçam dependências prioritariamente com abstrações e não
+com classes de baixo nível, pois abstrações (interfaces) são mais estáveis do
+que implementações concretas (classes).
+
+\textbf{No contexto do Take a BIT:} O RNF04 exige que o sistema continue
+registrando as atividades quando não há internet e sincronize depois. Para
+isso, as classes de alto nível não podem saber onde nem como os dados são
+gravados. Elas vão conhecer apenas uma interface, e a forma de gravar (local
+ou no servidor) fica em outra classe, que pode ser trocada sem alterar as
+regras do sistema.
+
+\textbf{Como será implementado:} As classes de alto nível acessarão o banco de
+dados e o som apenas por interfaces. Por exemplo, a classe responsável pelo
+histórico (RF25) usará uma interface de repositório, e a gravação local e a
+gravação no servidor serão classes que implementam essa interface. O mesmo
+vale para o alerta sonoro (RF30, RF31): a classe de lembretes chama uma
+interface de som, sem saber como o som é reproduzido. Durante a programação, a
+equipe seguirá a regra de que nenhuma classe de alto nível pode criar ou
+chamar diretamente uma classe de baixo nível (como as de banco de dados ou de
+som). A classe de alto nível não escolhe qual implementação usar, ela recebe a
+interface pronta, e é na inicialização do sistema que se decide, por exemplo,
+se o histórico grava localmente ou no servidor.
+
+\subsection{Aberto/fechado}
+
+Esse princípio recomenda que uma classe esteja fechada para modificações,
+mas aberta para extensões, ou seja, um comportamento novo deve ser acrescentado
+por código novo, sem alterar o código que já funciona.
+
+\textbf{No contexto do Take a BIT:} O sistema concede troféus quando marcos de
+streak são atingidos (RF18) e oferece uma loja com itens cosméticos (RF19,
+RF20). Novas conquistas e novos itens tendem a aparecer ao longo da vida do
+produto, e o RNF12 exige que atualizações futuras sejam fáceis. Se cada
+novidade exigisse editar as classes que já funcionam, existiria o risco de
+gerar erros em partes já testadas.
+
+\textbf{Como será implementado:} Cada conquista será uma classe própria que
+implementa uma interface de regra de conquista, e a classe que concede os
+troféus apenas percorre a lista de regras cadastradas, sem saber quais
+existem. Para criar uma conquista nova, a equipe cria uma nova classe e a
+registra, sem alterar a classe que concede os troféus. Durante a programação,
+a equipe seguirá a regra de que um comportamento novo deve ser feito criando
+uma nova classe, e que uma classe já testada só será alterada para corrigir
+erros ou quando um requisito mudar.
+
+\section{Padrão de projeto}
+
+\subsection{Padrão de projeto escolhido: Observer}
+
+O Observer é um padrão de projeto comportamental. Ele desacopla o sujeito dos
+observadores: o sujeito não conhece quem o observa e apenas notifica quando
+seu estado muda, e cada observador decide como reagir.
+
+\textbf{No contexto do Take a BIT:} Quando o usuário confirma uma atividade
+(RF24, RF28), várias partes do sistema precisam reagir ao mesmo tempo: os
+pontos são creditados (RF16), a ofensiva de dias é atualizada (RF17), as
+conquistas são verificadas (RF18), o histórico é registrado (RF25) e o estado
+do mascote é recalculado (RF11). Se a classe que registra a conclusão chamasse
+cada uma dessas partes diretamente, ela precisaria conhecer todas e qualquer
+reação nova exigiria editá-la.
+
+\textbf{Como será implementado:} A classe que registra a conclusão da
+atividade será o sujeito. Ela manterá uma lista de observadores, todos
+implementando uma mesma interface, e apenas os avisará quando uma atividade
+for concluída. Os observadores serão as classes de pontuação, streak,
+conquistas, histórico e mascote, cada uma reagindo à sua maneira. Os
+observadores serão registrados em um único ponto, na inicialização do sistema. A
+Figura~\ref{fig:observer} mostra essa estrutura.
+
+\textbf{Justificativa da escolha:}
+\begin{itemize}
+  \item \textbf{Combina com o diferencial do sistema.} O ciclo ``cumprir a
+        atividade, receber a recompensa e o mascote reagir'' é uma relação de
+        um evento para várias reações, que é exatamente o problema que o
+        Observer resolve.
+  \item \textbf{Reforça os princípios adotados.} O sujeito depende apenas da
+        interface do observador (inversão de dependência), e novas reações
+        entram sem alterar o código existente (aberto/fechado), o que atende
+        ao RNF12.
+  \item \textbf{Facilita os testes.} Um observador falso permite verificar se
+        o aviso foi enviado, sem precisar do banco nem do mascote.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/observer.png}
+  \caption{Padrão Observer aplicado à conclusão de atividades do Take a BIT}
+  \label{fig:observer}
+\end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Teste e qualidade de software}
