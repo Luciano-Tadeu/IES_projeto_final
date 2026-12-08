@@ -28,15 +28,319 @@ O restante do documento está organizado em quatro capítulos. O Capítulo~\ref{
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Requisitos}
-\label{cap:requisitos}
+Os Requisitos Funcionais definem o que o sistema deve fazer, isso inclue suas ações, tarefas e serviços específicos que ele entrega ao usuário, Por outro lado os Requisitos não Funcionais definem como o Software ou Sistema deve funcioar e quais padrões de qualidade devem comprir, para esse Projeto foram levantados 31 requisitos funcionais e 12 Requisitos não Funcionais. 
 
-\section{Requisitos funcionais}
-Descrever as funcionalidades do software. Deve-se produzir uma lista de todos os requisitos funcionais e classificá-los como obrigatórios, desejáveis ou opcionais. Deve-se apresentar o racional dos requisitos, relacionando-os com informações obtidas com os \textit{stakeholders}, quando aplicável. Pelo menos um dos requisitos funcionais deve ser apresentado no formato de linguagem natural estruturada. Além disso, deve ser apresentado pelo menos 1 cenário ou história de requisitos funcionais.
+\section{Requisitos Funcionais}
 
-\section{Requisitos não funcionais}
+A seguir são listados os requisitos funcionais do sistema, divididos por módulos, classificados quanto à sua prioridade (Obrigatório, Desejável ou Opcional) e acompanhados de seus respectivos racionais.
 
-Descrever os requisitos de desempenho (velocidade a de processamento, tempo de resposta, etc.) e outros aspectos considerados necessários a para que o produto atinja a qualidade desejada (por exemplo portabilidade, manutenibilidade, confiabilidade, etc.). Finalmente, classificar e rever os requisitos, estabelecendo prioridades (obrigatório, desejável ou opcional). Para mais tipos de requisitos não funcionais, consultar os slides da aula 8 ou o capítulo 4 do livro ``Engenharia de Software'' do Ian Sommerville. Deve-se apresentar o racional dos requisitos, relacionando-os com informações obtidas com os \textit{stakeholders}, quando aplicável.
+\subsection{Gestão de Usuário, Perfil e Autenticação}
+\begin{itemize}
+    \item \textbf{RF01 [Obrigatório]:} O sistema deve permitir ao usuário cadastrar um e-mail válido e senha para criação de conta.
+        \begin{itemize}
+            \item \textit{Racional:} Garantir a criação de uma identidade única e segura para cada usuário, permitindo o armazenamento individualizado de dados, histórico e progresso.
+        \end{itemize}
+    \item \textbf{RF02 [Desejável]:} O sistema deve permitir ao usuário definir e alterar o nome de exibição do seu perfil.
+        \begin{itemize}
+            \item \textit{Racional:} Proporcionar identificação personalizada na interface e nas interações com o mascote, tornando a experiência mais próxima e acolhedora.
+        \end{itemize}
+    \item \textbf{RF03 [Desejável]:} O sistema deve permitir ao usuário cadastrar e atualizar dados biométricos básicos (peso, altura, sexo e idade).
+        \begin{itemize}
+            \item \textit{Racional:} Permitir a personalização das recomendações e metas de saúde (como cálculo de ingestão diária de água) de acordo com o perfil físico de cada usuário.
+        \end{itemize}
+    \item \textbf{RF04 [Obrigatório]:} O sistema deve autenticar o usuário e notificar na tela quando o login for realizado com sucesso.
+        \begin{itemize}
+            \item \textit{Racional:} Proteger o acesso às informações pessoais e fornecer feedback visual imediato confirmando que a sessão foi iniciada corretamente.
+        \end{itemize}
+    \item \textbf{RF05 [Obrigatório]:} O sistema deve exibir uma mensagem clara de erro caso a autenticação falhe (ex: senha incorreta ou usuário inexistente).
+        \begin{itemize}
+            \item \textit{Racional:} Evitar frustração e dúvidas durante o acesso, orientando o usuário sobre o motivo da falha para que possa corrigir os dados rapidamente.
+        \end{itemize}
+    \item \textbf{RF06 [Obrigatório]:} O sistema deve permitir a recuperação de senha por e-mail caso o usuário esqueça suas credenciais.
+        \begin{itemize}
+            \item \textit{Racional:} Garantir que o usuário não perca o acesso à sua conta e ao seu histórico acumulado em caso de esquecimento de senha, reduzindo o abandono do aplicativo.
+        \end{itemize}
+    \item \textbf{RF07 [Desejável]:} O sistema deve permitir ao usuário desativar a conta temporariamente (por período configurável ou dias específicos) ou solicitar a exclusão permanente dos dados.
+        \begin{itemize}
+            \item \textit{Racional:} Oferecer autonomia sobre o uso do sistema em períodos de férias ou pausas sem perda de progresso, além de assegurar o direito à privacidade e exclusão definitiva de dados conforme a LGPD.
+        \end{itemize}
+\end{itemize}
 
+\subsection{Mascote Virtual e Interação}
+\begin{itemize}
+    \item \textbf{RF08 [Obrigatório]:} O sistema deve disponibilizar um mascote virtual vinculado à conta do usuário no momento do cadastro.
+        \begin{itemize}
+            \item \textit{Racional:} Estabelecer desde o primeiro acesso o elemento central de acompanhamento emocional e visual, criando vínculo imediato com o aplicativo.
+        \end{itemize}
+    \item \textbf{RF09 [Desejável]:} O sistema deve permitir ao usuário nomear e redefinir o nome do mascote a qualquer momento.
+        \begin{itemize}
+            \item \textit{Racional:} Fortalecer o senso de pertencimento e conexão afetiva com o companheiro virtual, aumentando o compromisso do usuário com o cuidado diário.
+        \end{itemize}
+    \item \textbf{RF10 [Obrigatório]:} O sistema deve gerenciar e exibir o estado atual do mascote, alternando entre Feliz, Neutro e com saudade.
+        \begin{itemize}
+            \item \textit{Racional:} Comunicar de forma visual, rápida e empática o nível de constância do usuário nos hábitos saudáveis, sem depender apenas de gráficos ou números.
+        \end{itemize}
+    \item \textbf{RF11 [Obrigatório]:} O sistema deve recalcular o estado do mascote automaticamente com base na frequência de conclusão das atividades do usuário.
+        \begin{itemize}
+            \item \textit{Racional:} Criar uma relação direta de causa e efeito entre o autocuidado do usuário e o bem-estar do mascote, reforçando o comportamento positivo de forma automatizada.
+        \end{itemize}
+    \item \textbf{RF12 [Desejável]:} O sistema deve emitir notificações visuais na tela informando a mudança de estado do mascote.
+        \begin{itemize}
+            \item \textit{Racional:} Chamar a atenção do usuário para o impacto de suas ações (ou da falta delas), incentivando a retomada das atividades caso o mascote fique neutro ou com saudade.
+        \end{itemize}
+    \item \textbf{RF13 [Desejável]:} O sistema deve permitir ao usuário interagir com o mascote na tela principal.
+        \begin{itemize}
+            \item \textit{Racional:} Aumentar o engajamento e a retenção do usuário. A interatividade torna a interface mais amigável e dinâmica, incentivando aberturas mais frequentes do aplicativo.
+        \end{itemize}
+    \item \textbf{RF14 [Desejável]:} O mascote deve exibir mensagens motivacionais em balões de texto sobre sua imagem.
+        \begin{itemize}
+            \item \textit{Racional:} Oferecer reforço positivo contínuo e lembretes leves de bem-estar diretamente na área de foco visual do usuário.
+        \end{itemize}
+    \item \textbf{RF15 [Opcional]:} O sistema deve permitir ao usuário cadastrar, editar e remover frases personalizadas para serem exibidas pelo mascote.
+        \begin{itemize}
+            \item \textit{Racional:} Permitir que o usuário adapte os estímulos motivacionais à sua própria realidade e objetivos pessoais, tornando as mensagens mais significativas.
+        \end{itemize}
+\end{itemize}
+
+\subsection{Gamificação, Loja e Recompensas}
+\begin{itemize}
+    \item \textbf{RF16 [Obrigatório]:} O sistema deve conceder pontos ao usuário sempre que uma atividade for concluída e confirmada.
+        \begin{itemize}
+            \item \textit{Racional:} Fornecer uma recompensa imediata e mensurável pelo esforço realizado, estimulando a repetição do hábito saudável.
+        \end{itemize}
+    \item \textbf{RF17 [Desejável]:} O sistema deve contabilizar e exibir a sequência de dias seguidos cumprindo metas (\textit{streak} / ofensiva).
+        \begin{itemize}
+            \item \textit{Racional:} Uso de gamificação para promover a consistência, cria um estímulo psicológico para que o usuário não quebre o ciclo, motivando o retorno diário às atividades.
+        \end{itemize}
+    \item \textbf{RF18 [Opcional]:} O sistema deve conceder troféus/conquistas ao usuário quando marcos de \textit{streak} forem atingidos.
+        \begin{itemize}
+            \item \textit{Racional:} Celebrar objetivos de médio e longo prazo, gerando senso de realização e mantendo a motivação após as primeiras semanas de uso.
+        \end{itemize}
+    \item \textbf{RF19 [Desejável]:} O sistema deve disponibilizar uma loja virtual onde o usuário visualize o catálogo de itens e seu saldo atual de pontos.
+        \begin{itemize}
+            \item \textit{Racional:} Apresentar objetivos claros e visíveis para o acúmulo de pontos, incentivando o usuário a concluir mais atividades para desbloquear novos itens.
+        \end{itemize}
+    \item \textbf{RF20 [Desejável]:} O sistema deve permitir o resgate de itens cosméticos na loja debitado do saldo de pontos do usuário.
+        \begin{itemize}
+            \item \textit{Racional:} Estabelecer uma economia interna funcional onde o esforço convertido em pontos gera recompensas exclusivas sem custos financeiros reais.
+        \end{itemize}
+    \item \textbf{RF21 [Desejável]:} O sistema deve permitir ao usuário equipar e personalizar a aparência do mascote e do perfil com os itens adquiridos.
+        \begin{itemize}
+            \item \textit{Racional:} Dar uma aplicação prática e tangível ao sistema de recompensas. Permitir que o usuário utilize os itens adquiridos para customização gera um senso de progressão.
+        \end{itemize}
+\end{itemize}
+
+\subsection{Gestão de Atividades e Histórico}
+\begin{itemize}
+    \item \textbf{RF22 [Obrigatório]:} O sistema deve disponibilizar atividades padrão: Hidratação, Descanso ocular, Alongamento e Respiração.
+        \begin{itemize}
+            \item \textit{Racional:} Garantir que o sistema seja útil imediatamente após a instalação, oferecendo hábitos essenciais voltados à saúde de quem passa muito tempo em frente ao computador.
+        \end{itemize}
+    \item \textbf{RF23 [Desejável]:} O sistema deve permitir ao usuário criar, personalizar, editar e excluir atividades próprias.
+        \begin{itemize}
+            \item \textit{Racional:} Dar flexibilidade para que o sistema se adapte às necessidades, restrições e rotinas específicas de cada usuário.
+        \end{itemize}
+    \item \textbf{RF24 [Obrigatório]:} O sistema deve exibir uma tela de confirmação rápida para que o usuário marque uma atividade como ``concluída''.
+        \begin{itemize}
+            \item \textit{Racional:} Minimizar o atrito e o tempo gasto no registro da atividade, evitando que a burocracia desestimule o usuário durante a rotina de trabalho ou estudo.
+        \end{itemize}
+    \item \textbf{RF25 [Obrigatório]:} O sistema deve registrar um histórico detalhado com data, hora e status (concluída ou recusada) de cada atividade.
+        \begin{itemize}
+            \item \textit{Racional:} Manter a rastreabilidade completa dos hábitos do usuário, servindo de base confiável para cálculos de pontuação, ofensivas e análises futuras.
+        \end{itemize}
+    \item \textbf{RF26 [Desejável]:} O sistema deve permitir a visualização do histórico de atividades por dia, semana ou mês.
+        \begin{itemize}
+\item \textit{Racional:} Fornecer um feedback claro sobre o desempenho do usuário em diferentes recortes de tempo a fim de permitir uma autoavaliação contínua.
+\end{itemize}
+\end{itemize}
+\subsection{Sistema de Notificações e Som}
+\begin{itemize}
+\item \textbf{RF27 [Obrigatório]:} O sistema deve calcular o tempo de tela ativa do usuário e disparar lembretes de pausa/atividade de acordo com o intervalo configurado.
+\begin{itemize}
+\item \textit{Racional:} Promover o bem-estar digital do utilizador pela monitorização do tempo de uso, permitindo que o sistema intervenha de forma proativa garantindo a realização de intervalos regulares.
+\end{itemize}
+\item \textbf{RF28 [Obrigatório]:} O sistema deve permitir ao usuário aceitar ou recusar uma atividade diretamente na notificação.
+\begin{itemize}
+\item \textit{Racional:} Agilizar a tomada de decisão sem exigir que o usuário abra a janela principal do aplicativo, reduzindo a interrupção no seu fluxo de trabalho atual.
+\end{itemize}
+\item \textbf{RF29 [Desejável]:} O sistema deve repetir a notificação em intervalos curtos caso o usuário não interaja (até que seja aceita ou recusada).
+\begin{itemize}
+\item \textit{Racional:} Garantir a eficácia do sistema de alertas ao exigir uma interação explícita assegurando que os lembretes não são ignorados ou perdidos por mera desatenção.
+\end{itemize}
+\item \textbf{RF30 [Desejável]:} O sistema deve emitir um alerta sonoro ao disparar uma notificação.
+\begin{itemize}
+\item \textit{Racional:} Reforçar o aviso visual por meio de estímulo auditivo, garantindo que o lembrete seja percebido mesmo quando o usuário estiver concentrado em outra tarefa ou janela.
+\end{itemize}
+\item \textbf{RF31 [Opcional]:} O sistema deve permitir que o usuário escolha entre diferentes opções de som de notificação ou altere o volume/modo silencioso dentro do app.
+\begin{itemize}
+\item \textit{Racional:} Respeitar o contexto ambiental do usuário (como reuniões, bibliotecas ou ambientes compartilhados), evitando incômodos sonoros sem desativar os lembretes visuais.
+\end{itemize}
+\end{itemize}
+\subsection{Requisitos em Linguagem Natural Estruturada}
+Abaixo apresenta-se um requisito funcional de cada módulo detalhado no formato de linguagem natural estruturada:
+\subsubsection{Tópico 1: Autenticação de Usuário (RF04)}
+\begin{itemize}
+\item \textbf{Função:} Autenticação de usuário na plataforma.
+\item \textbf{Descrição:} Valida as credenciais informadas pelo usuário para liberar o acesso à sua conta e exibir confirmação visual.
+\item \textbf{Entradas:} Endereço de e-mail e senha digitados pelo usuário.
+\item \textbf{Origem:} Formulário da tela de login.
+\item \textbf{Saídas:} Notificação visual de sucesso e redirecionamento para a tela principal (ou mensagem de erro).
+\item \textbf{Destino:} Interface gráfica do aplicativo.
+\item \textbf{Ação:} O sistema consulta o banco de dados buscando o e-mail informado e compara o \textit{hash} da senha. Se corresponder, inicia a sessão do usuário, exibe o aviso de login bem-sucedido e carrega o painel principal. Caso contrário, bloqueia o acesso e informa a falha.
+\item \textbf{Pré-condição:} O usuário deve possuir uma conta previamente cadastrada e ativa no sistema.
+\item \textbf{Pós-condição:} Sessão autenticada iniciada e dados do perfil e mascote carregados.
+\item \textbf{Efeitos colaterais:} Dispara a sincronização de dados locais pendentes, caso existam.
+\end{itemize}
+\subsubsection{Tópico 2: Atualização de Estado do Mascote (RF11)}
+\begin{itemize}
+\item \textbf{Função:} Recálculo automático do estado emocional do mascote virtual.
+\item \textbf{Descrição:} Atualiza o humor exibido pelo mascote com base na taxa de conclusão de atividades do usuário.
+\item \textbf{Entradas:} Histórico recente de atividades concluídas e recusadas/ignoradas e estado atual do mascote.
+\item \textbf{Origem:} Módulo de registro de atividades e banco de dados local/nuvem.
+\item \textbf{Saídas:} Novo estado do mascote (Feliz, Neutro ou Com Saudade) e atualização da ilustração na tela.
+\item \textbf{Destino:} Tela principal do aplicativo e sistema de notificações.
+\item \textbf{Ação:} Sempre que uma atividade é concluída ou um ciclo de lembretes expira sem conclusão, o sistema avalia a frequência recente do usuário. Ao atingir a meta estipulada, altera o estado para Feliz''; em caso de inatividade moderada, para Neutro''; e em ausência prolongada, para ``Com Saudade''.
+\item \textbf{Pré-condição:} Usuário autenticado com um mascote vinculado à conta.
+\item \textbf{Pós-condição:} Estado visual do mascote atualizado e persistido no banco de dados.
+\item \textbf{Efeitos colaterais:} Caso ocorra mudança de estado, dispara uma notificação visual informando o usuário (RF12).
+\end{itemize}
+\subsubsection{Tópico 3: Resgate de Itens na Loja Virtual (RF20)}
+\begin{itemize}
+\item \textbf{Função:} Resgate de itens cosméticos na loja virtual.
+\item \textbf{Descrição:} Permite ao usuário trocar seus pontos acumulados por acessórios ou temas visuais para o mascote e perfil.
+\item \textbf{Entradas:} Identificador do usuário, identificador do item selecionado e saldo atual de pontos.
+\item \textbf{Origem:} Interface da Loja Virtual e banco de dados do usuário.
+\item \textbf{Saídas:} Confirmação de resgate, novo saldo de pontos e item liberado no inventário.
+\item \textbf{Destino:} Tela da Loja Virtual, inventário do usuário e banco de dados.
+\item \textbf{Ação:} O sistema verifica se o saldo de pontos do usuário é maior ou igual ao custo do item escolhido. Em caso positivo, debita o valor do saldo, vincula o item ao inventário do usuário e exibe mensagem de sucesso. Caso o saldo seja insuficiente, impede a transação e exibe um alerta.
+\item \textbf{Pré-condição:} O usuário deve estar autenticado e o item selecionado ainda não deve pertencer ao seu inventário.
+\item \textbf{Pós-condição:} Saldo de pontos atualizado e item disponível para ser equipado (RF21).
+\item \textbf{Efeitos colaterais:} Nenhum.
+\end{itemize}
+\subsubsection{Tópico 4: Confirmação e Registro de Atividade (RF24 e RF25)}
+\begin{itemize}
+\item \textbf{Função:} Confirmação rápida e registro de conclusão de atividade.
+\item \textbf{Descrição:} Permite ao usuário confirmar a realização de um hábito saudável e grava o evento no histórico.
+\item \textbf{Entradas:} Identificador da atividade, ação de confirmação do usuário e data/hora atual do sistema.
+\item \textbf{Origem:} Tela de confirmação rápida / janela de notificação e relógio do sistema operacional.
+\item \textbf{Saídas:} Registro gravado no histórico e feedback visual de atividade concluída.
+\item \textbf{Destino:} Banco de dados (local/nuvem) e tela de histórico.
+\item \textbf{Ação:} Ao clicar no botão de concluir atividade, o sistema captura o carimbo de data e hora atual, cria um registro com status ``Concluída'' associado ao usuário e exibe uma confirmação visual rápida.
+\item \textbf{Pré-condição:} A atividade deve estar ativa e ter sido aceita pelo usuário.
+\item \textbf{Pós-condição:} Novo registro persistido no histórico diário, semanal e mensal.
+\item \textbf{Efeitos colaterais:} Dispara a atribuição de pontos (RF16), atualização de \textit{streak} (RF17) e recálculo do estado do mascote (RF11).
+\end{itemize}
+\subsubsection{Tópico 5: Monitoramento de Tela e Disparo de Lembrete (RF27)}
+\begin{itemize}
+\item \textbf{Função:} Monitoramento de tempo de tela e disparo de lembrete de pausa.
+\item \textbf{Descrição:} Contabiliza o tempo contínuo de uso do computador e alerta o usuário no intervalo configurado.
+\item \textbf{Entradas:} Tempo de atividade do sistema operacional Windows e intervalo de pausa configurado pelo usuário.
+\item \textbf{Origem:} API do sistema operacional e configurações do perfil do usuário.
+\item \textbf{Saídas:} Notificação visual interativa na área de avisos do Windows e alerta sonoro.
+\item \textbf{Destino:} Sistema de notificações do Windows e dispositivo de áudio.
+\item \textbf{Ação:} O serviço em segundo plano incrementa o contador enquanto houver atividade no computador. Quando o tempo acumulado atinge o limite configurado, o sistema seleciona a próxima atividade programada, exibe a notificação visual com opções de Aceitar'' ou Recusar'' e executa o alerta sonoro (se habilitado).
+\item \textbf{Pré-condição:} Aplicativo em execução (primeiro ou segundo plano) e conta não estar em modo de desativação temporária.
+\item \textbf{Pós-condição:} Notificação exibida ao usuário aguardando interação.
+\item \textbf{Efeitos colaterais:} Caso não haja interação do usuário, inicia o temporizador de repetição de alerta (RF29).
+\end{itemize}
+\subsection{Cenário de Uso}
+\begin{itemize}
+\item \textbf{Cenário:} Pausa para hidratação e interação com o mascote durante o uso do computador.
+\item \textbf{Suposição inicial:} Lucas está trabalhando no Windows há 1 hora com o aplicativo em execução em segundo plano e seu mascote virtual está no estado Neutro''. \item \textbf{Normal:} Ao atingir o intervalo configurado, o sistema emite um alerta sonoro suave e exibe uma notificação visual não intrusiva lembrando Lucas de beber água. Lucas clica em Aceitar'' na notificação, bebe água e confirma a conclusão na tela rápida. O sistema grava a atividade no histórico com data e hora, adiciona pontos ao saldo de Lucas, atualiza sua sequência diária (\textit{streak}) e muda o estado do mascote para Feliz'', exibindo uma frase motivacional. \item \textbf{O que pode dar errado:} Lucas está em uma reunião online e não percebe o primeiro aviso. O sistema repete a notificação visual em intervalos curtos até que ele clique em Recusar''. O sistema registra a recusa no histórico sem penalizar bruscamente o usuário, mantendo o mascote em estado ``Neutro''.
+\item \textbf{Outras atividades:} O serviço em segundo plano reinicia a contagem do tempo de tela para o próximo lembrete programado.
+\item \textbf{Estado do sistema na conclusão:} Histórico de atividades atualizado, saldo de pontos e \textit{streak} recalculados (em caso de conclusão) e novo ciclo de monitoramento iniciado.
+\end{itemize}
+\section{Requisitos Não Funcionais}
+A seguir são apresentados os requisitos não funcionais do sistema, organizados por categoria de qualidade conforme a classificação de Sommerville (2011), acompanhados de suas respectivas prioridades e justificativas técnicas.
+
+
+  \subsection{Portabilidade / Compatibilidade - Requisito Organizacional}
+    \subsubsection{RNF01 - Compatibilidade com o Sistema Operacional}
+        \begin{itemize}
+            \item Descrição: O aplicativo deve ser compatível com o sistema operacional Windows das verções 10 a diante.
+            \item Prioridade: Obrigatório 
+            \item Racional: Define a plataforma-alvo principal do produto, garantindo que o software execute nativamente e sem erros de compatibilidade no ambiente desktop escolhido para o projeto.
+        \end{itemize}
+   \subsection{ Confiabilidade e Disponibilidade - Requisitos de Produto}
+    \subsubsection{RNF02 – Alta Disponibilidade do Serviço}
+        \begin{itemize}
+            \item Descrição: Os serviços em nuvem e a API do sistema devem permanecer disponíveis durante pelo menos 90\% do tempo mensal de operação.
+            \item Prioridade:Obrigatório
+            \item Racional: Como o sistema realiza o acompanhamento diário de metas e hábitos, a disponibilidade contínua é essencial para não interromper a rotina de registros do usuário.
+        \end{itemize}
+    \subsubsection{RNF03 – Rotinas de Backup}
+        \begin{itemize}
+            \item Descrição: O banco de dados deve executar rotinas automatizadas de backup diário para prevenir a perda definitiva de histórico e progresso dos usuários.
+            \item Prioridade: Obrigatório
+            \item Racional: Assegura a integridade e a recuperação dos registros acumulados ao longo do tempo, evitando a perda do histórico de evolução pessoal em caso de falhas técnicas.
+        \end{itemize}
+    \subsubsection{RNF04 – Operação em Modo Offline e Sincronização}
+        \begin{itemize}
+            \item Descrição: O aplicativo deve registrar localmente as atividades e metas concluídas quando não houver conexão com a internet, realizando a sincronização automática com o servidor assim que a rede for restabelecida.
+            \item Prioridade: Obrigatório
+            \item Racional: Garante a continuidade do monitoramento de hábitos independentemente da qualidade ou disponibilidade da conexão de rede do usuário no momento do registro.
+        \end{itemize}
+   \subsection{Segurança e Privacidade - Requisitos de Produto e Externos}
+    \subsubsection{RNF05 – Autenticação e Criptografia de Dados}
+        \begin{itemize}
+            \item Descrição: O sistema deve proteger o acesso às contas por meio de autenticação segura e utilizar criptografia no trânsito (HTTPS/TLS) e no armazenamento de senhas e credenciais.
+            \item Prioridade: Obrigatório
+            \item Racional: Previne acessos não autorizados, interceptação de tráfego e vazamento de informações pessoais das contas cadastradas.
+        \end{itemize}
+    \subsubsection{RNF06 – Conformidade com a LGPD e Proteção de Dados Sensíveis}
+        \begin{itemize}
+            \item Descrição:Os dados pessoais, biométricos e de saúde (peso, altura, idade e sexo) devem ser armazenados de forma confidencial e tratados em conformidade com a Lei Geral de Proteção de Dados (LGPD).
+            \item Prioridade: Obrigatório 
+            \item Racional:Atendimento obrigatório à legislação vigente para aplicações que coletam e processam dados sensíveis relacionados à saúde e biometria.
+        \end{itemize}
+   \subsection{ Desempenho e Eficiência - Requisitos de Produto}
+    \subsubsection{RNF07 – Tempo de Resposta e Fluidez Visual}
+        \begin{itemize}
+            \item Descrição: As principais operações do sistema, consultas ao banco de dados, transições visuais e atualizações de gamificação (pontuação, troféus e mascote) devem responder em no máximo 1 segundo.
+            \item Prioridade: Obrigatório
+            \item Racional: Em aplicações gamificadas de monitoramento de hábitos, respostas imediatas mantêm a fluidez da interação e a motivação durante o uso contínuo.
+            
+        \end{itemize}
+    \subsubsection{RNF08 – Concorrência e Escalabilidade}
+        \begin{itemize}
+            \item Descrição: A arquitetura do servidor deve suportar múltiplos usuários acessando e sincronizando dados simultaneamente sem degradação perceptível no tempo de resposta.
+            \item Prioridade: Desejável
+            \item Racional: Garante que o sistema suporte o crescimento gradual da base de usuários e picos de acesso simultâneo sem comprometer a estabilidade.
+        \end{itemize}
+   \subsection{Usabilidade e Acessibilidade - Requisitos de Produto}
+    \subsubsection{RNF09 – Interface Intuitiva e Personalizável}
+        \begin{itemize}
+            \item Descrição: O sistema deve oferecer uma interface gráfica amigável, interativa e personalizável que permita ao usuário configurar e acompanhar suas metas com facilidade.
+            \item Prioridade: Desejável
+            \item Racional: Reduz a curva de aprendizado e aumenta o engajamento com o aplicativo por meio da adaptação visual às preferências individuais.
+        \end{itemize}
+    \subsubsection{RNF10 – Notificações Não Intrusivas}
+        \begin{itemize}
+            \item Descrição: As notificações de lembrete de hábitos devem ser visualmente destacadas na área de avisos do sistema, sem bloquear a tela ou impedir ações urgentes no dispositivo.
+            \item  Prioridade: Desejável
+            \item  Racional: Equilibra a eficácia dos lembretes visuais com a usabilidade do sistema operacional, evitando interromper fluxos críticos ou emergenciais do usuário.
+        \end{itemize}
+    \subsubsection{RNF11 – Recursos de Acessibilidade}
+        \begin{itemize}
+            \item  Descrição: A interface deve incluir suporte a recursos de acessibilidade, como modo de alto contraste, ajuste de fontes e compatibilidade com leitores de tela.
+            \item  Prioridade: Opcional
+            \item  Racional: Promove a inclusão digital, permitindo que pessoas com deficiência visual ou baixa visão utilizem a aplicação com autonomia.
+        \end{itemize}
+   \subsection{Manutenibilidade - Requisito Organizacional}
+    \subsubsection{RNF12 – Arquitetura Modular para Evolução}
+        \begin{itemize}
+            \item Descrição: O código-fonte deve ser estruturado de forma modular e documentada, permitindo a adição de novas funcionalidades, correção de falhas e adaptação a futuras atualizações do Windows com baixo impacto no sistema existente.
+            \item Prioridade: Desejável
+            \item Racional: Garante a longevidade do ciclo de vida do software, reduzindo o custo, o esforço técnico e o tempo necessários para manutenções e atualizações futuras.
+        \end{itemize}
+      \subsubsection{RNF13 – Controle de Versão e Testabilidade Automatizada}
+        \begin{itemize}
+            \item Descrição: O projeto deve utilizar um sistema de controle de versão (como Git) com histórico organizado e possuir testes automatizados (unitários e de integração) cobrindo as regras de negócio principais.
+            \item Prioridade: Desejável
+            \item Racional: Garante que novas atualizações ou correções possam ser validadas rapidamente antes do lançamento, evitando que alterações futuras quebrem funcionalidades já existentes (regressão) e facilitando a reversão em caso de falhas.
+        \end{itemize}
+        
+%Descrever os requisitos de desempenho (velocidade a de processamento, tempo de resposta, etc.) e outros aspectos considerados necessários a para que o produto atinja a qualidade desejada (por exemplo portabilidade, manutenibilidade, confiabilidade, etc.). Finalmente, classificar e rever os requisitos, estabelecendo prioridades (obrigatório, desejável ou opcional). Para mais tipos de requisitos não funcionais, consultar os slides da aula 8 ou o capítulo 4 do livro ``Engenharia de Software'' do Ian Sommerville. Deve-se apresentar o racional dos requisitos, relacionando-os com informações obtidas com os \textit{stakeholders}, quando aplicável.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Diagramas, Arquitetura e protótipo}
 \label{cap:diagramas}
