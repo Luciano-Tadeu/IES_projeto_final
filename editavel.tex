@@ -353,8 +353,27 @@ Deve-se definir a arquitetura do software, ou seja, diagramá-la, explicá-la e 
 Deve-se anexar telas de um protótipo da solução (não é necessário que o protótipo seja interativo ou que se prototipe todas as telas possíveis - pelo menos 3 telas).
 
 \section{Diagrama}
+O diagrama de caso de uso possui três atores principais: Usuário, Temporizador e Servidor. O Usuário pode: criar conta, fazer login (que inclui a sincronização de dados e pode ser <<extends>> para recuperação de senha), editar perfil, interagir com o mascote, gerenciar atividades, responder lembretes, consultar histórico, resgatar e equipar itens. Além disso, o Temporizador dispara lembretes e resulta na exibição de notificações. Ademais, o Servidor é responsável pela sincronização dos dados com a nuvem.
+\begin{figure}[H]
+    \caption{Diagrama de caso de uso do sistema}
+    \label{fig:home_pc}
+    \begin{center}
+        \includegraphics[width=\textwidth]{figs/casos-de-uso.PNG}
+    \end{center}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
+
 
 \section{Arquitetura do software}
+A arquitetura organiza-se em três camadas com padrões Observer e DIP. A camada Apresentação tem as telas de Notificação, Início, Atividades e Loja e Perfil. No Negócio, o Registro de Atividade (sujeito do Observer) notifica o Mascote e os observadores de Pontuação, Streak, Conquistas e Histórico. A Infraestrutura e Dados conecta as informações recebidas pela camada de negócio e acopla o sistema de notificações e sonoro do Windows.
+\begin{figure}[H]
+    \caption{Diagrama em camadas, mostrando a arquitetura do software}
+    \label{fig:home_pc}
+    \begin{center}
+        \includegraphics[width=\textwidth]{figs/arquitetura.PNG}
+    \end{center}
+    \legend{Fonte: Elaborado pelos autores (2026).}
+\end{figure}
 
 \section{Protótipo}
 \label{sec:prototipo}
